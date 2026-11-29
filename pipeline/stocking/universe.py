@@ -34,7 +34,7 @@ def fetch_constituents() -> pd.DataFrame:
     df = tables[0]
     expected = {"Symbol", "Security", "GICS Sector", "GICS Sub-Industry", "CIK"}
     missing = expected - set(df.columns)
-    if missing:
+    if len(missing) > 0:
         raise RuntimeError(f"Wikipedia table layout changed; missing columns {missing}")
     return df
 
@@ -48,6 +48,7 @@ def build_universe(df: pd.DataFrame) -> list[dict]:
             # Second share class of the same company (GOOG/GOOGL, FOX/FOXA...).
             companies[cik]["symbols"].append(symbol)
             continue
+        # re-key by cik to merge share classes (e.g. GOOG/GOOGL) into one company entry. Strip "(Class A)" suffixes from names.
         companies[cik] = {
             "id": cik,
             "name": re.sub(r"\s*\(Class [A-Z]\)$", "", str(row["Security"]).strip()),
@@ -63,11 +64,14 @@ def build_universe(df: pd.DataFrame) -> list[dict]:
     for c in companies.values():
         # Primary symbol = first share class Wikipedia lists; others become aliases.
         primary = c["symbols"][0]
-        aliases = list(c["symbols"][1:])
+        aliases = set(c["symbols"][1:])
+        # Add any known former tickers to the alias list, so players can still guess them.
         for s in c["symbols"]:
-            aliases += FORMER_TICKERS.get(s, [])
+            aliases.update(FORMER_TICKERS.get(s, []))
+        # Sort aliases for deterministic output, and remove the primary symbol from the alias list.
         c["symbol"] = primary
-        c["aliases"] = sorted(set(aliases) - {primary})
+        c["aliases"] = sorted(aliases - {primary})
+        # Delete temporary "symbols" list
         del c["symbols"]
         universe.append(c)
     universe.sort(key=lambda c: c["symbol"])
