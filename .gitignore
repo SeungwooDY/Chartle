@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Raw price cache: large, re-fetchable, and not ours to redistribute.
+pipeline/data/prices/
+
+node_modules/
+web/dist/
+.env

@@ -1,0 +1,22 @@
+[project]
+name = "stocking"
+version = "0.1.0"
+description = "Data pipeline and puzzle generator for the Stocking daily game"
+requires-python = ">=3.15"
+dependencies = [
+    "lxml",
+    "numpy",
+    "pandas",
+    "requests",
+    "yfinance",
+]
+
+[project.scripts]
+stocking = "stocking.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
