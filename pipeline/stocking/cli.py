@@ -1,11 +1,12 @@
 """Pipeline CLI. Run from pipeline/:  uv run stocking <command>"""
 import argparse
+import json
 from collections import Counter
 from pathlib import Path
 
 from .prices import fetch_and_cache, load_prices
 from .sources import get_source
-from .universe import load_universe, write_universe
+from .universe import load_universe, write_universe, FORMER_TICKERS
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 UNIVERSE = DATA / "universe.json"
@@ -50,12 +51,14 @@ def cmd_stats(_args):
 
 
 def cmd_validate(_args):
-    import json
-
     universe = load_universe(UNIVERSE)
     known = {c["symbol"] for c in universe}
     rel = json.loads((DATA / "relationships.json").read_text())
     problems = []
+    # ensure all symbols in relationships.json are in the universe, and that all former tickers are known symbols.
+    for key in FORMER_TICKERS:
+        if key not in known:
+            problems += [f"FORMER_TICKERS: unknown {key}"]
     for i, group in enumerate(rel["competitors"]):
         problems += [f"competitors[{i}]: unknown {s}" for s in group if s not in known]
         if len(set(group)) != len(group):
