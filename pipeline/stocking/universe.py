@@ -18,10 +18,10 @@ FORMER_TICKERS: dict[str, list[str]] = {
     "META": ["FB"],
     "GOOGL": ["GOOG"],
     "BKNG": ["PCLN"],
-    "WBD": ["DISCA", "TWX"],
+    # "WBD": ["DISCA", "TWX"],
     "RTX": ["UTX"],
     "ELV": ["ANTM"],
-    "PARA": ["VIAC", "CBS"],
+    # "PARA": ["VIAC", "CBS"],
     "BALL": ["BLL"],
     "XYZ": ["SQ"],
 }

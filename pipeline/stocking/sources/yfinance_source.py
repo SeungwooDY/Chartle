@@ -39,9 +39,9 @@ class YFinanceSource:
                 except KeyError:
                     continue
                 if isinstance(close, pd.DataFrame):
-                    # If Yahoo returns multiple columns (e.g., for multiple share classes), just take the first one 
-                    # and assume it's the primary share class. This is a bit of a hack, but it works for now.
-                    close = close.iloc[:, 0] 
+                    if close.shape[1] != 1:
+                        continue  # Skip if there are multiple columns (e.g., multiple share classes). This shouldn't happen with the mapping above, but just in case.
+                    close = close.iloc[:, 0] # exactly one column: unwrap the table into a Series
                 close = close.dropna() # Drop any rows with NaN values (e.g., weekends, holidays, or missing data)
                 if close.empty:
                     continue # Continue if there is no data for this symbol
