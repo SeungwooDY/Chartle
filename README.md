@@ -11,8 +11,9 @@ pipeline/   Python data pipeline + puzzle generator (run offline)
   data/universe.json        S&P 500 companies, keyed by SEC CIK (committed)
   data/relationships.json   hand-curated competitor/supplier hints (committed)
   data/prices/              raw price cache (gitignored, re-fetchable)
-puzzles/    generated daily puzzle JSON (milestone 2)
-web/        static frontend (milestone 3)
+web/        React + Vite + TypeScript game (static site)
+  public/puzzles/YYYY-MM-DD.json   one puzzle per day (format: docs/puzzle-format.md)
+docs/       puzzle-format.md: the contract between the generator and the game
 ```
 
 ## Setup
@@ -35,6 +36,19 @@ uv run stocking validate       # check relationships.json
 ```
 
 Updating dependencies: `uv lock --upgrade && uv sync`, then re-run `validate`.
+
+## Game (from `web/`)
+
+```sh
+npm install
+npm run dev        # http://localhost:5173 — today's puzzle
+                   # http://localhost:5173/?date=2026-12-01 — a specific day (the sample)
+npm run build      # type-check + production build into web/dist
+npm run lint
+```
+
+The game imports `pipeline/data/universe.json` and `relationships.json` directly,
+so company names, sectors, aliases and competitor links have one source of truth.
 
 ## Known data caveats
 
