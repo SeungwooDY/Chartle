@@ -25,7 +25,7 @@ export default function App() {
   return (
     <main>
       <header>
-        <h1>Stocking</h1>
+        <h1>Chartle</h1>
         <p className="subtitle">Name the S&amp;P 500 stock behind the chart.</p>
       </header>
       {load.state === 'loading' && <p>Loading…</p>}

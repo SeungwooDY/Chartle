@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-curated hint relationships. 'competitors': each group is a set of mutual rivals. 'suppliers': [supplier, customer] pairs. Use primary symbols from universe.json; run `python -m stocking.cli validate` after editing.",
+  "_comment": "Hand-curated hint relationships. 'competitors': each group is a set of mutual rivals. 'suppliers': [supplier, customer] pairs. Use primary symbols from universe.json; run `python -m chartle.cli validate` after editing.",
   "competitors": [
     ["NVDA", "AMD", "INTC", "AVGO", "QCOM"],
     ["AAPL", "MSFT", "GOOGL"],

@@ -1,8 +1,10 @@
-"""Pipeline CLI. Run from pipeline/:  uv run stocking <command>"""
+"""Pipeline CLI. Run from pipeline/:  uv run chartle <command>"""
 import argparse
 import json
 from collections import Counter
 from pathlib import Path
+
+import pandas as pd
 
 from .prices import fetch_and_cache, load_prices
 from .sources import get_source
@@ -74,9 +76,28 @@ def cmd_validate(_args):
     print("\n".join(problems) if problems else "OK")
     raise SystemExit(1 if problems else 0)
 
+def cmd_generate(_args):
+    universe = load_universe(UNIVERSE)
+    series = {c["id"]: load_prices(PRICES, c["symbol"]) for c in universe}
+    prices = pd.concat(series, axis=1)
+
+    # HARDCODED FOR NOW
+    window = prices.loc["2020-01-01" : "2023-01-01"]
+    answer = next(c["id"] for c in universe if c["symbol"] == "NVDA")
+    start, end = "2020-01-01", "2023-01-01"
+
+    if window[answer].pct_change().abs().max() <= 0.5:
+        pass  # Skip if the price change is too small (less than 50% change)
+
+    # isna() -> returns T/F for each entry; any() -> checks if there is at least 1 True in the series
+    if window[answer].isna().any():
+        raise SystemExit("Answer is missing data in this window")
+
+    w = prices.loc[start:end]
+
 
 def main():
-    p = argparse.ArgumentParser(prog="stocking")
+    p = argparse.ArgumentParser(prog="chartle")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("universe", help="Rebuild data/universe.json from Wikipedia").set_defaults(fn=cmd_universe)
     fp = sub.add_parser("fetch-prices", help="Download daily adjusted closes into the local cache")

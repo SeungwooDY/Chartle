@@ -1,5 +1,5 @@
 """Local price cache: one CSV per company at data/prices/<SYMBOL>.csv.
-The cache is gitignored; regenerate it with `uv run stocking fetch-prices`."""
+The cache is gitignored; regenerate it with `uv run chartle fetch-prices`."""
 from pathlib import Path
 
 import pandas as pd

@@ -1,4 +1,4 @@
-# Stocking
+# Chartle
 
 A daily stock-chart guessing game: see a normalized price chart and its date
 range, then guess the S&P 500 company.
@@ -7,7 +7,7 @@ range, then guess the S&P 500 company.
 
 ```
 pipeline/   Python data pipeline + puzzle generator (run offline)
-  stocking/sources/   PriceSource adapters (yfinance today; swap for a licensed provider at public launch)
+  chartle/sources/   PriceSource adapters (yfinance today; swap for a licensed provider at public launch)
   data/universe.json        S&P 500 companies, keyed by SEC CIK (committed)
   data/relationships.json   hand-curated competitor/supplier hints (committed)
   data/prices/              raw price cache (gitignored, re-fetchable)
@@ -29,10 +29,10 @@ uv sync                 # creates pipeline/.venv from uv.lock
 ## Pipeline commands (from `pipeline/`)
 
 ```sh
-uv run stocking universe       # rebuild S&P 500 list from Wikipedia
-uv run stocking fetch-prices   # ~2.5 min, ~125MB cache (--refresh to re-download)
-uv run stocking stats          # summarize cache
-uv run stocking validate       # check relationships.json
+uv run chartle universe       # rebuild S&P 500 list from Wikipedia
+uv run chartle fetch-prices   # ~2.5 min, ~125MB cache (--refresh to re-download)
+uv run chartle stats          # summarize cache
+uv run chartle validate       # check relationships.json
 ```
 
 Updating dependencies: `uv lock --upgrade && uv sync`, then re-run `validate`.

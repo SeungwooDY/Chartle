@@ -10,7 +10,7 @@ import requests
 
 WIKI_URL = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
 # Generic client name on purpose; no personal contact info.
-HEADERS = {"User-Agent": "StockingGame/0.1 (hobby project)"}
+HEADERS = {"User-Agent": "ChartleGame/0.1 (hobby project)"}
 
 # Former tickers players might still type. Accepted as correct guesses for
 # that company. Extend by hand as you notice them.
